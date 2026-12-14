@@ -5,6 +5,7 @@ import { OfferBanner } from "@/components/layout/offer-banner";
 import { ScrollProgress } from "@/components/clean/scroll-progress";
 import { SiteWidgets } from "@/components/layout/site-widgets";
 import { getDb } from "@/lib/store";
+import { SITE_KEYWORDS, siteDescription } from "@/lib/seo";
 import { byOrder, filled, safeHttpUrl, siteUrl } from "@/lib/utils";
 import { isOfferLive } from "@/lib/validators";
 
@@ -16,16 +17,31 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     .map(({ slug, title, icon, category }) => ({ slug, title, icon, category }));
   const approved = db.reviews.filter((review) => review.status === "approved" && review.source !== "sample");
   const sameAs = [db.settings.facebook, db.settings.instagram, db.settings.tiktok, db.settings.youtube, db.settings.google].filter((url) => safeHttpUrl(url));
+  const hours = db.settings.openingHours.flatMap(({ day, hours: text }) => {
+    const times = parseHours(text);
+    return times ? [{ "@type": "OpeningHoursSpecification", dayOfWeek: day, opens: times[0], closes: times[1] }] : [];
+  });
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
+    "@id": `${siteUrl()}/#business`,
     name: db.settings.businessName,
+    alternateName: db.settings.shortName,
+    description: siteDescription(db.settings),
+    keywords: SITE_KEYWORDS.join(", "),
+    knowsAbout: ["Bond cleaning", "End of lease cleaning", "Carpet cleaning", "Carpet steam cleaning", "Rug cleaning", "House cleaning", "Office cleaning", "Commercial cleaning", "Couch cleaning", "Mattress cleaning", "Upholstery cleaning"],
     telephone: db.settings.phoneTel,
     email: db.settings.email,
     url: siteUrl(),
     image: `${siteUrl()}/territory-spotless-mark.png`,
     logo: `${siteUrl()}/territory-spotless-app-icon.png`,
-    areaServed: [{ "@type": "City", name: "Darwin" }, { "@type": "City", name: "Palmerston" }, { "@type": "AdministrativeArea", name: "Litchfield" }],
+    areaServed: [
+      { "@type": "City", name: "Darwin" },
+      { "@type": "City", name: "Palmerston" },
+      { "@type": "AdministrativeArea", name: "Litchfield" },
+      ...db.settings.serviceAreas.map((area) => ({ "@type": "Place", name: `${area}, NT` })),
+    ],
+    ...(hours.length ? { openingHoursSpecification: hours } : {}),
     priceRange: "$$",
     makesOffer: services.map((service) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: service.title, url: `${siteUrl()}/services/${service.slug}` } })),
     ...(sameAs.length ? { sameAs } : {}),
@@ -55,4 +71,16 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </>
   );
+}
+
+/** "7:00am – 6:00pm" → ["07:00", "18:00"]; anything else (Closed, By appointment) → null. */
+function parseHours(text: string): [string, string] | null {
+  const match = text.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)\s*[–-]\s*(\d{1,2})(?::(\d{2}))?\s*(am|pm)/i);
+  if (!match) return null;
+  const to24 = (h: string, m: string | undefined, ap: string) => {
+    let hour = Number(h) % 12;
+    if (ap.toLowerCase() === "pm") hour += 12;
+    return `${String(hour).padStart(2, "0")}:${m ?? "00"}`;
+  };
+  return [to24(match[1], match[2], match[3]), to24(match[4], match[5], match[6])];
 }

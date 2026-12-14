@@ -8,6 +8,7 @@ import { filled } from "@/lib/utils";
 import { STOCK } from "@/lib/stock";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact",
   description: "Call, WhatsApp or email Territory Spotless Cleaning Services in Darwin.",
 };

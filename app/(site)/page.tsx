@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CalendarCheck, CheckCircle2, MapPin, MessageSquareText, PenLine, Phone, ShieldCheck, Star, ThumbsUp } from "lucide-react";
 import { CtaBand, FaqList, GoogleReviewButton, SectionHeading, ServiceCard, Steps, TeamVisual } from "@/components/content";
@@ -11,10 +12,13 @@ import { whatsappHref } from "@/components/social";
 import { serviceStock, STOCK, STOCK_CLIPS } from "@/lib/stock";
 import { getDb } from "@/lib/store";
 import { areaSlug, mainAreas } from "@/lib/areas";
+import { HOME_SEARCH_LINKS } from "@/lib/seo";
 import { byOrder, filled } from "@/lib/utils";
 import { isOfferLive } from "@/lib/validators";
 
 const BOND_SLUG = "end-of-lease-and-bond-cleaning";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function HomePage() {
   const db = await getDb();
@@ -256,6 +260,33 @@ export default async function HomePage() {
             <Link href="/areas" className="link-arrow mt-6">See all {s.serviceAreas.length} suburbs we clean <ArrowRight className="h-4 w-4" aria-hidden /></Link>
           </div>
           <FadeIn from="right"><SuburbChecker areas={s.serviceAreas} /></FadeIn>
+        </div>
+      </section>
+
+      {/* Local search: plain words people type into Google, each linked to the page that answers it */}
+      <section className="section" aria-labelledby="local-cleaning-heading">
+        <div className="container-x grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-start">
+          <div>
+            <p className="eyebrow">Local cleaners, near you</p>
+            <h2 id="local-cleaning-heading" className="h-section mt-3">Bond, carpet, rug, house & office cleaning in Darwin and Palmerston</h2>
+            <p className="lede">Looking for a cleaning contractor near you that turns up on time and charges what they quoted? {s.shortName} is a locally owned Top End cleaning company covering Darwin city, the northern suburbs, Palmerston, Howard Springs, Humpty Doo and the rural area.</p>
+            <ul className="mt-6 space-y-3 text-slate">
+              <li><Link href="/services/end-of-lease-and-bond-cleaning" className="font-bold text-navy hover:text-brand">Bond cleaning & end of lease cleaning</Link>: vacate and move-out house cleans with carpet steam cleaning and a receipt for the agent.</li>
+              <li><Link href="/services/carpet-cleaning" className="font-bold text-navy hover:text-brand">Carpet cleaning</Link>: hot-water extraction (carpet steam cleaning) that lifts red dust, stains and traffic lanes.</li>
+              <li><Link href="/services/rug-cleaning" className="font-bold text-navy hover:text-brand">Rug cleaning</Link>: wool and synthetic rugs cleaned at your home.</li>
+              <li><Link href="/services/couch-and-sofa-cleaning" className="font-bold text-navy hover:text-brand">House cleaning for soft furnishings</Link>: couches, mattresses and upholstery, room by room or the whole house.</li>
+              <li><Link href="/services/office-and-commercial-cleaning" className="font-bold text-navy hover:text-brand">Office & commercial cleaning</Link>: carpets, chairs and kitchens, one-off or regular, before or after hours.</li>
+            </ul>
+            <p className="mt-6 text-slate">Every job gets a fixed price before we start. Call <a href={`tel:${s.phoneTel}`} className="font-semibold text-brand underline">{s.phoneDisplay}</a> or get a <Link href="/free-quote" className="font-semibold text-brand underline">free quote</Link>.</p>
+          </div>
+          <div className="card p-6">
+            <p className="font-bold text-navy">Popular searches</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {HOME_SEARCH_LINKS.map((item) => (
+                <li key={item.label}><Link href={item.href} className="inline-flex rounded-full bg-mist px-3.5 py-2 text-sm font-semibold text-navy ring-1 ring-line hover:bg-brand-light">{item.label}</Link></li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

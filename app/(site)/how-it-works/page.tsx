@@ -5,6 +5,7 @@ import { getDb } from "@/lib/store";
 import { STOCK } from "@/lib/stock";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/how-it-works" },
   title: "How it works",
   description: "Get a quote, we clean, you get a fresh result. See the process and honest drying times for Darwin weather.",
 };

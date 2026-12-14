@@ -11,6 +11,7 @@ import { whatsappHref } from "@/components/social";
 import { SERVICE_CATEGORIES } from "@/lib/constants";
 import { getDb } from "@/lib/store";
 import { serviceGalleryStock, serviceStock } from "@/lib/stock";
+import { SERVICE_SEO } from "@/lib/seo";
 import { byOrder, cn, filled, siteUrl } from "@/lib/utils";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -18,7 +19,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const db = await getDb();
   const service = db.services.find((item) => item.slug === slug && item.visible);
   if (!service) return { title: "Service" };
-  return { title: `${service.title} in Darwin`, description: service.summary, openGraph: service.image ? { images: [service.image] } : undefined };
+  const seo = SERVICE_SEO[service.slug];
+  const title = seo?.title ?? `${service.title} Darwin & Palmerston`;
+  const description = seo?.description ?? `${service.summary} Darwin, Palmerston and the rural area. Free fixed quote.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: `/services/${service.slug}` },
+    openGraph: { title, description, url: `/services/${service.slug}`, ...(service.image ? { images: [service.image] } : {}) },
+  };
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -31,15 +40,34 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const results = byOrder(db.results).filter((item) => item.serviceSlug === service.slug);
   const reviews = db.reviews.filter((review) => review.status === "approved" && review.service.toLowerCase() === service.title.toLowerCase()).slice(0, 2);
   const s = db.settings;
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: service.title,
-    description: service.summary,
-    provider: { "@type": "LocalBusiness", name: s.businessName, telephone: s.phoneTel },
-    areaServed: "Darwin, Northern Territory",
-    url: `${siteUrl()}/services/${service.slug}`,
-  };
+  const seo = SERVICE_SEO[service.slug];
+  const allFaqs = [...service.faqs, ...(seo?.faqs ?? []).filter((faq) => !service.faqs.some((own) => own.question === faq.question))];
+  const url = `${siteUrl()}/services/${service.slug}`;
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: service.title,
+      serviceType: seo?.alsoKnownAs[0] ?? service.title,
+      ...(seo ? { alternateName: seo.alsoKnownAs } : {}),
+      description: seo?.description ?? service.summary,
+      provider: { "@type": "LocalBusiness", "@id": `${siteUrl()}/#business`, name: s.businessName, telephone: s.phoneTel, url: siteUrl() },
+      areaServed: [{ "@type": "City", name: "Darwin" }, { "@type": "City", name: "Palmerston" }, { "@type": "AdministrativeArea", name: "Litchfield" }],
+      url,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl()}/` },
+        { "@type": "ListItem", position: 2, name: "Services", item: `${siteUrl()}/services` },
+        { "@type": "ListItem", position: 3, name: service.title, item: url },
+      ],
+    },
+    ...(allFaqs.length
+      ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: allFaqs.map((faq) => ({ "@type": "Question", name: faq.question, acceptedAnswer: { "@type": "Answer", text: faq.answer } })) }]
+      : []),
+  ];
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
@@ -74,6 +102,15 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               </div>
             </div>
           </section>
+
+          {seo && (
+            <section>
+              <SectionHeading eyebrow="Local to the Top End" title={seo.heading} />
+              {seo.paragraphs.map((text) => <p key={text} className="mt-4 text-lg leading-relaxed text-slate">{text}</p>)}
+              <p className="mt-5 text-sm font-semibold text-navy">Also known as:</p>
+              <ul className="mt-2 flex flex-wrap gap-2">{seo.alsoKnownAs.map((name) => <li key={name} className="rounded-full bg-mist px-3 py-1.5 text-sm font-semibold text-navy ring-1 ring-line">{name}</li>)}</ul>
+            </section>
+          )}
 
           <section>
             <SectionHeading eyebrow="Our process" title="How the clean runs" />
@@ -129,10 +166,10 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             </section>
           )}
 
-          {service.faqs.length > 0 && (
+          {allFaqs.length > 0 && (
             <section>
               <SectionHeading eyebrow="FAQs" title="Questions about this service" />
-              <div className="mt-8"><FaqList faqs={service.faqs.map((faq, index) => ({ id: `${service.id}-${index}`, category: service.title, question: faq.question, answer: faq.answer, order: index }))} /></div>
+              <div className="mt-8"><FaqList faqs={allFaqs.map((faq, index) => ({ id: `${service.id}-${index}`, category: service.title, question: faq.question, answer: faq.answer, order: index }))} /></div>
             </section>
           )}
         </div>

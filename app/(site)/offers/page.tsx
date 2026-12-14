@@ -8,6 +8,7 @@ import { isOfferLive } from "@/lib/validators";
 import { STOCK } from "@/lib/stock";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/offers" },
   title: "Offers & specials",
   description: "Current cleaning specials and promotions from Territory Spotless in Darwin.",
 };

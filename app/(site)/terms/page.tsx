@@ -4,6 +4,7 @@ import { STOCK } from "@/lib/stock";
 import { getDb } from "@/lib/store";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "Terms",
   description: "Terms for quotes and bookings with Territory Spotless Cleaning Services in the Northern Territory.",
 };

@@ -6,6 +6,7 @@ import { byOrder } from "@/lib/utils";
 import { STOCK } from "@/lib/stock";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/faqs" },
   title: "FAQs",
   description: "Drying times, pets, stains, bond paperwork, booking and payment for Territory Spotless cleaning in Darwin.",
 };

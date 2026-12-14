@@ -7,6 +7,7 @@ import { byOrder } from "@/lib/utils";
 import { STOCK } from "@/lib/stock";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/free-quote" },
   title: "Free quote",
   description: "Get a free fixed quote for carpet, couch, mattress, rug or end-of-lease cleaning in Darwin.",
 };

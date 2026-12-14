@@ -4,6 +4,7 @@ import { STOCK } from "@/lib/stock";
 import { getDb } from "@/lib/store";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy",
   description: "How Territory Spotless Cleaning Services collects and uses personal information for quotes and bookings.",
 };

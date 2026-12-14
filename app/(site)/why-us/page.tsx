@@ -7,6 +7,7 @@ import { getDb } from "@/lib/store";
 import { STOCK } from "@/lib/stock";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/why-us" },
   title: "About us",
   description: "A local Darwin cleaning team with commercial extraction gear, fixed quotes, and products chosen with kids and pets in mind.",
 };

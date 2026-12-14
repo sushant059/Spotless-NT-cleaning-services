@@ -8,8 +8,9 @@ import { getDb } from "@/lib/store";
 import { byOrder } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Cleaning services",
-  description: "Carpet, rug, couch, upholstery, mattress, bond, office, pet stain and emergency cleaning across Darwin and Palmerston.",
+  title: "Cleaning Services Darwin – Bond, Carpet, Rug & Office",
+  description: "Bond and end of lease cleaning, carpet steam cleaning, rug, couch, mattress, upholstery, house and office cleaning across Darwin, Palmerston and the rural area. Free fixed quote.",
+  alternates: { canonical: "/services" },
 };
 
 export default async function ServicesPage() {
