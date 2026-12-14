@@ -1,25 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-
-/** One word at a time slides up into place, e.g. "carpets" → "rugs" → "couches". */
-export function RotatingWord({ words, className }: { words: string[]; className?: string }) {
-  const [index, setIndex] = useState(0);
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => setIndex((current) => (current + 1) % words.length), 2200);
-    return () => window.clearInterval(timer);
-  }, [words.length]);
-  return (
-    <span className={className}>
-      <span className="sr-only">{words.join(", ")}</span>
-      <span aria-hidden className="inline-block overflow-hidden whitespace-nowrap align-bottom">
-        <span key={index} className="text-shimmer inline-block animate-word-in">{words[index]}</span>
-      </span>
-    </span>
-  );
-}
+import { useEffect } from "react";
 
 /** Soap bubbles drifting up behind a section. Purely decorative. */
 export function Bubbles({ count = 10 }: { count?: number }) {

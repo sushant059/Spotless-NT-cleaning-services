@@ -3,7 +3,9 @@ import Link from "next/link";
 import { ArrowRight, CalendarCheck, CheckCircle2, MapPin, MessageSquareText, PenLine, Phone, ShieldCheck, Star, ThumbsUp } from "lucide-react";
 import { CtaBand, FaqList, GoogleReviewButton, SectionHeading, ServiceCard, Steps, TeamVisual } from "@/components/content";
 import { FadeIn } from "@/components/fade-in";
-import { Bubbles, RotatingWord } from "@/components/clean/effects";
+import { Bubbles } from "@/components/clean/effects";
+import { ServiceIcon } from "@/components/icons";
+import type { IconName } from "@/lib/types";
 import { SuburbChecker } from "@/components/home/interactive";
 import { BackgroundVideo, Photo } from "@/components/photo";
 import { OfferCard } from "@/components/offers";
@@ -20,6 +22,16 @@ import { isOfferLive } from "@/lib/validators";
 const BOND_SLUG = "end-of-lease-and-bond-cleaning";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+/** Every main service, shown together in the hero so visitors see them all at a glance. */
+const HERO_SERVICES: { label: string; slug: string; icon: IconName }[] = [
+  { label: "Carpet cleaning", slug: "carpet-cleaning", icon: "layers" },
+  { label: "Rug cleaning", slug: "rug-cleaning", icon: "rug" },
+  { label: "Bond cleaning", slug: "end-of-lease-and-bond-cleaning", icon: "key" },
+  { label: "Couch cleaning", slug: "couch-and-sofa-cleaning", icon: "sofa" },
+  { label: "Office cleaning", slug: "office-and-commercial-cleaning", icon: "building" },
+  { label: "Mattress cleaning", slug: "mattress-cleaning", icon: "bed" },
+];
 
 export default async function HomePage() {
   const db = await getDb();
@@ -50,7 +62,21 @@ export default async function HomePage() {
               <span className="h-2 w-2 rounded-full bg-leaf" /> All Darwin suburbs · locally owned
             </p>
             <h1 className="mt-6 text-[40px] font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-[62px]">{s.heroHeadline}</h1>
-            <p className="mt-4 text-[22px] font-bold leading-snug text-white sm:text-3xl">Darwin’s local team for <RotatingWord words={["carpet cleaning.", "rug cleaning.", "bond cleaning.", "couch cleaning.", "office cleaning.", "mattress cleaning."]} /></p>
+            <p className="mt-5 text-lg font-bold text-white sm:text-xl">Darwin’s local team for:</p>
+            <ul className="mt-3 flex max-w-xl flex-wrap gap-2 sm:gap-2.5" aria-label="Our services">
+              {HERO_SERVICES.map((item, index) => (
+                <li key={item.slug}>
+                  <Link
+                    href={`/services/${item.slug}`}
+                    className="hero-chip"
+                    style={{ animationDelay: `${150 + index * 110}ms, ${1.4 + index * 1.1}s` }}
+                  >
+                    <ServiceIcon name={item.icon} className="h-4 w-4 shrink-0 sm:h-[18px] sm:w-[18px]" />
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
             <p className="mt-4 max-w-xl text-lg text-white/80 md:text-xl">{s.heroSubtext}</p>
             {/* Reviews, right at the top: live quotes gliding past, plus one-tap review buttons */}
             <div className="mt-6 min-w-0 max-w-xl rounded-[24px] bg-white/10 p-3 ring-1 ring-white/15 backdrop-blur">
