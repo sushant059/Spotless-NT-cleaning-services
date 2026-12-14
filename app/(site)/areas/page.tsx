@@ -9,8 +9,8 @@ import { getDb } from "@/lib/store";
 import { STOCK } from "@/lib/stock";
 
 export const metadata: Metadata = {
-  title: "Areas we clean – Darwin, Palmerston & rural NT",
-  description: "Territory Spotless cleans carpets, couches, mattresses, bond and offices across Darwin, the northern suburbs, Palmerston, Litchfield and the rural area. Find your suburb.",
+  title: "Areas we clean – Every Darwin Suburb",
+  description: "Territory Spotless does carpet, rug, couch, bond and office cleaning in every Darwin suburb: the CBD, northern suburbs, Palmerston and the rural area. Find your suburb.",
   alternates: { canonical: "/areas" },
 };
 
@@ -21,7 +21,7 @@ export default async function AreasPage() {
   const main = mainAreas(db.settings.serviceAreas);
   return (
     <>
-      <PageHero image={STOCK.living} eyebrow="Service areas" title="We come to you." lede="Darwin, Palmerston and the rural area. Pick your suburb, or just ask for a free quote." crumbs={[{ href: "/areas", label: "Areas" }]}>
+      <PageHero image={STOCK.living} eyebrow="Service areas" title="We come to you." lede="Every suburb across Darwin. Pick your suburb, or just ask for a free quote." crumbs={[{ href: "/areas", label: "Areas" }]}>
         <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-medium text-white/85">
           {["No call-out fee to quote", "Same team, every suburb", "Fixed price before we start"].map((item) => (
             <li key={item} className="flex items-center gap-2"><CheckCircle2 className="h-5 w-5 text-leaf" aria-hidden /> {item}</li>

@@ -12,9 +12,9 @@ const OLD_DEFAULT_TITLE = "Territory Spotless Cleaning Services | Darwin carpet,
 const OLD_DEFAULT_DESCRIPTION =
   "Carpet, couch, mattress, rug and end-of-lease cleaning for Darwin and surrounding Northern Territory suburbs. Fixed quotes before we start. Call 0450 260 799.";
 
-export const HOME_TITLE = "Bond, Carpet, Rug & House Cleaning Darwin | Territory Spotless Cleaners";
+export const HOME_TITLE = "Carpet, Rug, Bond, Couch & Office Cleaning Darwin – All Suburbs";
 export const HOME_DESCRIPTION =
-  "Local Darwin & Palmerston cleaning contractor: bond and end of lease cleaning, carpet steam cleaning, rug, couch, house and office cleaning. Fixed price upfront. Call 0450 260 799.";
+  "Local Darwin cleaning contractor covering every suburb: carpet steam cleaning, rug cleaning, bond and end of lease cleaning, couch cleaning and general office cleaning. Fixed price upfront. Call 0450 260 799.";
 
 /** Uses the stronger wording unless the owner has written their own title or description in admin. */
 export function siteTitle(settings: Settings) {
@@ -37,6 +37,11 @@ export const SITE_KEYWORDS = [
   "commercial cleaning Darwin",
   "couch cleaning Darwin",
   "mattress cleaning Darwin",
+  "cleaning services Darwin",
+  "couch cleaning near me",
+  "carpet cleaning near me",
+  "bond cleaning near me",
+  "office cleaners Darwin",
   "cleaning services Palmerston",
   "carpet cleaning Palmerston",
   "bond cleaning Palmerston",
@@ -58,31 +63,31 @@ export type ServiceSeo = {
 
 export const SERVICE_SEO: Record<string, ServiceSeo> = {
   "end-of-lease-and-bond-cleaning": {
-    title: "Bond Cleaning Darwin & Palmerston – End of Lease Cleaners",
+    title: "Bond Cleaning Darwin – End of Lease Cleaners, All Suburbs",
     description:
-      "Bond cleaning and end of lease cleaning in Darwin, Palmerston and the rural area. Carpet steam cleaning with receipt for the agent, plus oven, windows and more. Free fixed quote.",
-    heading: "Bond cleaning in Darwin & Palmerston",
+      "Bond cleaning and end of lease cleaning in every Darwin suburb, from the CBD and northern suburbs to Palmerston and the rural area. Carpet steam cleaning with receipt, oven, windows and more. Free fixed quote.",
+    heading: "Bond cleaning across all of Darwin",
     paragraphs: [
-      "Moving out of a rental in Darwin, Palmerston or the rural area? Our bond cleaning (also called an end of lease, vacate or move-out clean) is built around your hand-back date. Tell us the bedrooms, bathrooms and living areas, and we give you a fixed price before we start.",
+      "Moving out of a rental anywhere in Darwin? Our bond cleaning (also called an end of lease, vacate or move-out clean) is built around your hand-back date. Tell us the bedrooms, bathrooms and living areas, and we give you a fixed price before we start.",
       "Carpets are steam cleaned with commercial hot-water extraction, and you get a receipt to give the property manager. Add the oven, rangehood, fridge, windows and tracks, blinds, garage, balcony or a pressure wash, and we quote it all together.",
       "We are a local Top End crew, so we book around NT rental inspections and humid-weather drying times. The agent decides the bond, but we make sure the cleaning side is done properly.",
     ],
     alsoKnownAs: ["Bond cleaning", "End of lease cleaning", "Vacate cleaning", "Move-out cleaning", "Exit cleaning", "Rental inspection clean"],
     faqs: [
       { question: "How much does bond cleaning cost in Darwin?", answer: "It depends on bedrooms, bathrooms, carpet and extras like the oven or windows. Tell us the property in the chat or quote form and we give you a fixed price before we start." },
-      { question: "Do you give a carpet cleaning receipt for the agent?", answer: "Yes. Every bond clean comes with a receipt and a short note of what was cleaned, which most Darwin and Palmerston property managers ask for." },
+      { question: "Do you give a carpet cleaning receipt for the agent?", answer: "Yes. Every bond clean comes with a receipt and a short note of what was cleaned, which most Darwin property managers ask for." },
       { question: "Can you clean on the day I hand back the keys?", answer: "Often, yes. Book as early as you can and tell us your inspection date, and we aim the clean at that day." },
     ],
   },
   "carpet-cleaning": {
-    title: "Carpet Cleaning Darwin & Palmerston – Carpet Steam Cleaners",
+    title: "Carpet Cleaning Darwin – Carpet Steam Cleaners, All Suburbs",
     description:
-      "Carpet steam cleaning in Darwin, Palmerston and the rural area. Hot-water extraction for stains, traffic lanes and red dust, from one room to the whole house. Free fixed quote.",
-    heading: "Carpet steam cleaning in Darwin & Palmerston",
+      "Carpet steam cleaning in every Darwin suburb. Hot-water extraction for stains, traffic lanes and red dust, from one room to the whole house or office. Free fixed quote.",
+    heading: "Carpet steam cleaning across all of Darwin",
     paragraphs: [
       "Top End carpets take a beating: red dust, sand, humidity, kids and pets. We use commercial hot-water extraction (often called carpet steam cleaning), so the grit and soil come out of the pile and into our tank, not just off the surface.",
       "We clean single rooms, whole houses, rentals before an inspection and office carpet tiles. Before we start you get a fixed price and an honest view of which stains should lift.",
-      "We cover Darwin city, the northern suburbs, Palmerston, Howard Springs, Humpty Doo and the rural area. Ask about same-day carpet cleaning when we have a gap.",
+      "We cover every Darwin suburb: the CBD and inner suburbs, the northern suburbs, Palmerston, and the rural area out to Howard Springs and Humpty Doo. Ask about same-day carpet cleaning when we have a gap.",
     ],
     alsoKnownAs: ["Carpet steam cleaning", "Carpet cleaners", "Carpet stain removal", "Carpet shampoo", "Bond carpet cleaning"],
     faqs: [
@@ -91,12 +96,12 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
     ],
   },
   "rug-cleaning": {
-    title: "Rug Cleaning Darwin & Palmerston – Wool & Synthetic Rugs",
+    title: "Rug Cleaning Darwin – Wool & Synthetic Rugs, All Suburbs",
     description:
-      "Rug cleaning in Darwin and Palmerston. On-site cleaning for wool and synthetic rugs, with a fibre check first, stain treatment and drying advice. Free fixed quote.",
-    heading: "Rug cleaning in Darwin & Palmerston",
+      "Rug cleaning in every Darwin suburb. On-site cleaning for wool and synthetic rugs, with a fibre check first, stain treatment and drying advice. Free fixed quote.",
+    heading: "Rug cleaning across all of Darwin",
     paragraphs: [
-      "Floor rugs hold dust, pet hair and spills more than carpet does. We clean wool and synthetic rugs at your home in Darwin, Palmerston and the rural area, so you don’t have to carry them anywhere.",
+      "Floor rugs hold dust, pet hair and spills more than carpet does. We clean wool and synthetic rugs at your home anywhere in Darwin, so you don’t have to carry them anywhere.",
       "Every rug gets a fibre and backing check first. If a rug is silk, viscose or likely to run, we tell you straight rather than risk it. You get a fixed price before we start.",
     ],
     alsoKnownAs: ["Rug cleaning", "Wool rug cleaning", "Area rug cleaning", "Rug stain removal"],
@@ -105,49 +110,50 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
     ],
   },
   "office-and-commercial-cleaning": {
-    title: "Office Cleaning Darwin – Commercial Cleaning Contractor",
+    title: "Office Cleaning Darwin – Commercial Cleaners, All Suburbs",
     description:
-      "Office and commercial cleaning in Darwin and Palmerston. Carpet and carpet-tile cleaning, chairs, kitchens and windows, one-off or on a regular schedule. Free fixed quote.",
-    heading: "Office & commercial cleaning in Darwin",
+      "General office and commercial cleaning in every Darwin suburb. Regular or one-off office cleans, kitchens, carpets and chairs, before or after hours. Free fixed quote.",
+    heading: "Office & commercial cleaning across Darwin",
     paragraphs: [
-      "Looking for a reliable commercial cleaning contractor in Darwin or Palmerston? We clean offices, clinics and small businesses, and we can work before or after hours so your team isn’t disturbed.",
-      "We steam clean office carpet and carpet tiles and clean fabric chairs. Kitchens, windows and pressure washing can be added. Book a one-off clean or a regular weekly, fortnightly or monthly visit, with one fixed price.",
+      "Looking for a reliable office cleaning contractor in Darwin? We do general office cleaning for offices, clinics and small businesses in every Darwin suburb, and we can work before or after hours so your team isn’t disturbed.",
+      "Book a regular weekly, fortnightly or monthly clean, or a one-off. Kitchens, fridges, windows, office carpet and carpet-tile steam cleaning, fabric chairs and pressure washing can all be added, with one fixed price.",
     ],
-    alsoKnownAs: ["Office cleaning", "Commercial cleaning", "Office carpet cleaning", "Cleaning contractor"],
+    alsoKnownAs: ["Office cleaning", "Commercial cleaning", "Office cleaners", "Office carpet cleaning", "Cleaning contractor"],
     faqs: [
       { question: "Can you clean our office after hours?", answer: "Yes. Tell us when the office is quiet and we work around it." },
+      { question: "Do you do regular office cleaning?", answer: "Yes. We do general office cleaning weekly, fortnightly or monthly, or as a one-off clean, anywhere in Darwin." },
     ],
   },
   "couch-and-sofa-cleaning": {
-    title: "Couch Cleaning Darwin & Palmerston – Sofa & Lounge Cleaners",
+    title: "Couch Cleaning Darwin – Sofa & Lounge Cleaners, All Suburbs",
     description:
-      "Couch and sofa cleaning in Darwin and Palmerston. Fabric, leather and microfibre lounges cleaned on site, with stain, pet and odour treatment. Free fixed quote.",
+      "Couch and sofa cleaning in every Darwin suburb. Fabric, leather and microfibre lounges cleaned on site, with stain, pet and odour treatment. Free fixed quote.",
     heading: "Couch & sofa cleaning in Darwin",
     paragraphs: [
-      "Fabric lounges in the Top End soak up sweat, humidity, food and pets. We clean couches, sofas, modulars and recliners in your home across Darwin, Palmerston and the rural area, without soaking the foam.",
+      "Fabric lounges in the Top End soak up sweat, humidity, food and pets. We clean couches, sofas, modulars and recliners in your home anywhere in Darwin, without soaking the foam.",
     ],
     alsoKnownAs: ["Couch cleaning", "Sofa cleaning", "Lounge cleaning", "Upholstery steam cleaning"],
     faqs: [],
   },
   "mattress-cleaning": {
-    title: "Mattress Cleaning Darwin & Palmerston – Stains & Odours",
-    description: "Mattress cleaning in Darwin and Palmerston. Sweat, urine and odour treatment for single to king mattresses, cleaned at your home. Free fixed quote.",
+    title: "Mattress Cleaning Darwin – Stains & Odours, All Suburbs",
+    description: "Mattress cleaning in every Darwin suburb. Sweat, urine and odour treatment for single to king mattresses, cleaned at your home. Free fixed quote.",
     heading: "Mattress cleaning in Darwin",
-    paragraphs: ["Humid nights mean sweaty mattresses. We clean single, double, queen and king mattresses at your home in Darwin, Palmerston and the rural area, and treat stains and odours from kids, pets and sweat."],
+    paragraphs: ["Humid nights mean sweaty mattresses. We clean single, double, queen and king mattresses at your home anywhere in Darwin, and treat stains and odours from kids, pets and sweat."],
     alsoKnownAs: ["Mattress cleaning", "Mattress steam cleaning", "Mattress stain removal"],
     faqs: [],
   },
   "upholstery-cleaning": {
     title: "Upholstery Cleaning Darwin – Chairs, Ottomans & Bed Heads",
-    description: "Upholstery cleaning in Darwin and Palmerston for dining chairs, armchairs, ottomans and bed heads. Fabric checked first, fixed quote before we start.",
+    description: "Upholstery cleaning in every Darwin suburb for dining chairs, armchairs, ottomans and bed heads. Fabric checked first, fixed quote before we start.",
     heading: "Upholstery cleaning in Darwin",
-    paragraphs: ["Dining chairs, armchairs, office chairs, ottomans and bed heads, cleaned in your home or office across Darwin and Palmerston. We check the fabric first and quote by the piece."],
+    paragraphs: ["Dining chairs, armchairs, office chairs, ottomans and bed heads, cleaned in your home or office anywhere in Darwin. We check the fabric first and quote by the piece."],
     alsoKnownAs: ["Upholstery cleaning", "Chair cleaning", "Fabric cleaning"],
     faqs: [],
   },
   "pet-stain-and-odour-removal": {
     title: "Pet Stain & Odour Removal Darwin – Urine Smell from Carpet",
-    description: "Pet urine stain and odour removal for carpet, rugs, couches and mattresses in Darwin and Palmerston. Honest advice on what will come out. Free fixed quote.",
+    description: "Pet urine stain and odour removal for carpet, rugs, couches and mattresses in every Darwin suburb. Honest advice on what will come out. Free fixed quote.",
     heading: "Pet stain & odour removal in Darwin",
     paragraphs: ["Dog and cat urine soaks deep in Darwin’s heat. We find the spots, treat them and flush what we can reach in carpet, rugs, couches and mattresses, and we tell you straight if the smell has reached the underlay."],
     alsoKnownAs: ["Pet urine removal", "Pet odour removal", "Dog smell carpet"],
@@ -155,9 +161,9 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
   },
   "emergency-and-urgent-cleaning": {
     title: "Emergency Carpet Cleaning Darwin – Spills & Water Extraction",
-    description: "Urgent carpet and upholstery cleaning in Darwin and Palmerston for spills, small floods and last-minute bond inspections. Call 0450 260 799.",
+    description: "Urgent carpet and upholstery cleaning anywhere in Darwin for spills, small floods and last-minute bond inspections. Call 0450 260 799.",
     heading: "Emergency & same-day cleaning in Darwin",
-    paragraphs: ["Spilled wine, a burst pipe or a bond inspection tomorrow? Call us. When we have a gap, we come out the same day in Darwin and Palmerston to extract water and treat spills before they set."],
+    paragraphs: ["Spilled wine, a burst pipe or a bond inspection tomorrow? Call us. When we have a gap, we come out the same day anywhere in Darwin to extract water and treat spills before they set."],
     alsoKnownAs: ["Emergency carpet cleaning", "Same-day cleaning", "Water extraction"],
     faqs: [],
   },
@@ -166,11 +172,31 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
 /** The searches we want the home page to answer, each linking to the page that serves it. */
 export const HOME_SEARCH_LINKS = [
   { label: "Bond cleaning Darwin", href: "/services/end-of-lease-and-bond-cleaning" },
-  { label: "End of lease cleaning Palmerston", href: "/services/end-of-lease-and-bond-cleaning" },
+  { label: "End of lease cleaning Darwin", href: "/services/end-of-lease-and-bond-cleaning" },
   { label: "Carpet cleaning Darwin", href: "/services/carpet-cleaning" },
-  { label: "Carpet steam cleaning Palmerston", href: "/services/carpet-cleaning" },
+  { label: "Carpet steam cleaning Darwin", href: "/services/carpet-cleaning" },
   { label: "Rug cleaning Darwin", href: "/services/rug-cleaning" },
   { label: "Couch cleaning Darwin", href: "/services/couch-and-sofa-cleaning" },
   { label: "Office cleaning Darwin", href: "/services/office-and-commercial-cleaning" },
   { label: "Mattress cleaning Darwin", href: "/services/mattress-cleaning" },
 ];
+
+/**
+ * Answers from the original starter content that no longer match what the business offers.
+ * If the stored answer is still the untouched starter text, the corrected one is shown instead;
+ * anything the owner has rewritten in admin is left alone.
+ */
+const OUTDATED_FAQ_ANSWERS: Record<string, string> = {
+  "This visit is focused on carpet and the soft furnishings you add. Ask if you need a broader vacate clean and we will say if we can help.":
+    "Yes. Our bond cleans can include the oven, stovetop, rangehood, bathrooms, fridge, windows, blinds and more. Add them when you get your quote and we price it all together.",
+  "No. This is a periodic carpet and upholstery clean, not a daily contract cleaner.":
+    "Yes. We do general office cleaning weekly, fortnightly or monthly, or as a one-off clean, anywhere in Darwin.",
+  "After-hours or quiet-time carpet and chair cleaning for small Darwin offices.":
+    "General office cleaning for Darwin offices, clinics and small businesses, regular or one-off, before or after hours.",
+  "We clean office carpet, carpet tiles and fabric chairs. Most small offices are quoted from an approximate size and a photo. We can work outside busy hours when you need the desks clear.":
+    "We do general office cleaning for offices, clinics and small businesses in every Darwin suburb, weekly, fortnightly, monthly or as a one-off. We can also steam clean office carpet, carpet tiles and fabric chairs, and add kitchens and windows. Most offices are quoted from an approximate size and a photo, and we work outside busy hours when you need us to.",
+};
+
+export function currentFaqAnswer(answer: string) {
+  return OUTDATED_FAQ_ANSWERS[answer] ?? answer;
+}

@@ -45,7 +45,7 @@ export default async function HomePage() {
         <div className="container-x grid items-center gap-10 py-12 sm:py-16 lg:min-h-[620px] lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:py-16">
           <div className="min-w-0 animate-rise">
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-medium text-white/90 ring-1 ring-white/15 backdrop-blur">
-              <span className="h-2 w-2 rounded-full bg-leaf" /> Darwin & Palmerston · locally owned
+              <span className="h-2 w-2 rounded-full bg-leaf" /> All Darwin suburbs · locally owned
             </p>
             <h1 className="mt-6 text-[40px] font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-[62px]">{s.heroHeadline}</h1>
             <p className="mt-5 max-w-xl text-lg text-white/80 md:text-xl">{s.heroSubtext}</p>
@@ -247,7 +247,7 @@ export default async function HomePage() {
       <section className="section bg-mist">
         <div className="container-x grid gap-10 lg:grid-cols-2 lg:items-center">
           <div>
-            <SectionHeading eyebrow="Service area" title="Darwin, Palmerston & the rural area." lede="From the CBD to Humpty Doo. If you’re just outside, ask. We’ll give you a straight yes or no." />
+            <SectionHeading eyebrow="Service area" title="All over Darwin, every suburb." lede="From the CBD and northern suburbs to Palmerston and Humpty Doo. If you’re just outside, ask. We’ll give you a straight yes or no." />
             <ul className="mt-7 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
               {mainAreas(s.serviceAreas).map((area) => (
                 <li key={area.name}>
@@ -268,14 +268,14 @@ export default async function HomePage() {
         <div className="container-x grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-start">
           <div>
             <p className="eyebrow">Local cleaners, near you</p>
-            <h2 id="local-cleaning-heading" className="h-section mt-3">Bond, carpet, rug, house & office cleaning in Darwin and Palmerston</h2>
-            <p className="lede">Looking for a cleaning contractor near you that turns up on time and charges what they quoted? {s.shortName} is a locally owned Top End cleaning company covering Darwin city, the northern suburbs, Palmerston, Howard Springs, Humpty Doo and the rural area.</p>
+            <h2 id="local-cleaning-heading" className="h-section mt-3">Carpet, rug, bond, couch & office cleaning in every Darwin suburb</h2>
+            <p className="lede">Looking for a cleaning contractor near you that turns up on time and charges what they quoted? {s.shortName} is a locally owned Darwin cleaning company. We clean in every suburb across Darwin: the CBD and inner suburbs, the northern suburbs, Palmerston and the rural area.</p>
             <ul className="mt-6 space-y-3 text-slate">
               <li><Link href="/services/end-of-lease-and-bond-cleaning" className="font-bold text-navy hover:text-brand">Bond cleaning & end of lease cleaning</Link>: vacate and move-out house cleans with carpet steam cleaning and a receipt for the agent.</li>
               <li><Link href="/services/carpet-cleaning" className="font-bold text-navy hover:text-brand">Carpet cleaning</Link>: hot-water extraction (carpet steam cleaning) that lifts red dust, stains and traffic lanes.</li>
               <li><Link href="/services/rug-cleaning" className="font-bold text-navy hover:text-brand">Rug cleaning</Link>: wool and synthetic rugs cleaned at your home.</li>
-              <li><Link href="/services/couch-and-sofa-cleaning" className="font-bold text-navy hover:text-brand">House cleaning for soft furnishings</Link>: couches, mattresses and upholstery, room by room or the whole house.</li>
-              <li><Link href="/services/office-and-commercial-cleaning" className="font-bold text-navy hover:text-brand">Office & commercial cleaning</Link>: carpets, chairs and kitchens, one-off or regular, before or after hours.</li>
+              <li><Link href="/services/couch-and-sofa-cleaning" className="font-bold text-navy hover:text-brand">Couch & sofa cleaning</Link>: fabric, leather and microfibre lounges, plus mattresses and upholstery.</li>
+              <li><Link href="/services/office-and-commercial-cleaning" className="font-bold text-navy hover:text-brand">General office cleaning</Link>: regular or one-off office and commercial cleans, before or after hours.</li>
             </ul>
             <p className="mt-6 text-slate">Every job gets a fixed price before we start. Call <a href={`tel:${s.phoneTel}`} className="font-semibold text-brand underline">{s.phoneDisplay}</a> or get a <Link href="/free-quote" className="font-semibold text-brand underline">free quote</Link>.</p>
           </div>

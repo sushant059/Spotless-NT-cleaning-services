@@ -9,7 +9,7 @@ import { byOrder } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Cleaning Services Darwin – Bond, Carpet, Rug & Office",
-  description: "Bond and end of lease cleaning, carpet steam cleaning, rug, couch, mattress, upholstery, house and office cleaning across Darwin, Palmerston and the rural area. Free fixed quote.",
+  description: "Bond and end of lease cleaning, carpet steam cleaning, rug, couch, mattress, upholstery, and general office cleaning in every Darwin suburb. Free fixed quote.",
   alternates: { canonical: "/services" },
 };
 

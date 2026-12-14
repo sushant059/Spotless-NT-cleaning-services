@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { currentFaqAnswer } from "@/lib/seo";
 import { ArrowRight, BadgeCheck, CalendarCheck, Droplets, MapPin, PawPrint, ShieldCheck, Sparkles, Star, ThumbsUp } from "lucide-react";
 import { Photo } from "@/components/photo";
 import { FadeIn } from "@/components/fade-in";
@@ -127,7 +128,7 @@ export function ServiceCard({ service, className }: { service: Service; classNam
       </div>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-display text-xl font-bold text-navy">{service.title}</h3>
-        <p className="mt-2 line-clamp-3 flex-1 text-[15px] text-slate">{service.summary}</p>
+        <p className="mt-2 line-clamp-3 flex-1 text-[15px] text-slate">{currentFaqAnswer(service.summary)}</p>
         <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand">View service <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden /></span>
       </div>
     </Link>
@@ -162,7 +163,7 @@ export function CategoryShowcase({ services }: { services: Service[] }) {
                       <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-mist"><Photo src={service.image} stock={serviceStock(service.slug)} fill sizes="56px" /></span>
                       <span className="min-w-0 flex-1">
                         <span className="block font-semibold text-navy group-hover:text-brand">{service.title}</span>
-                        <span className="block truncate text-sm text-slate">{service.summary}</span>
+                        <span className="block truncate text-sm text-slate">{currentFaqAnswer(service.summary)}</span>
                       </span>
                       <ArrowRight className="h-5 w-5 shrink-0 text-brand transition group-hover:translate-x-1" aria-hidden />
                     </Link>

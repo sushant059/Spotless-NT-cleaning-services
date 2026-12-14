@@ -11,7 +11,7 @@ import { whatsappHref } from "@/components/social";
 import { SERVICE_CATEGORIES } from "@/lib/constants";
 import { getDb } from "@/lib/store";
 import { serviceGalleryStock, serviceStock } from "@/lib/stock";
-import { SERVICE_SEO } from "@/lib/seo";
+import { SERVICE_SEO, currentFaqAnswer } from "@/lib/seo";
 import { byOrder, cn, filled, siteUrl } from "@/lib/utils";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const service = db.services.find((item) => item.slug === slug && item.visible);
   if (!service) return { title: "Service" };
   const seo = SERVICE_SEO[service.slug];
-  const title = seo?.title ?? `${service.title} Darwin & Palmerston`;
-  const description = seo?.description ?? `${service.summary} Darwin, Palmerston and the rural area. Free fixed quote.`;
+  const title = seo?.title ?? `${service.title} Darwin – All Suburbs`;
+  const description = seo?.description ?? `${service.summary} Every Darwin suburb. Free fixed quote.`;
   return {
     title,
     description,
@@ -33,15 +33,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const db = await getDb();
-  const service = db.services.find((item) => item.slug === slug && item.visible);
-  if (!service) notFound();
+  const found = db.services.find((item) => item.slug === slug && item.visible);
+  if (!found) notFound();
+  const service = { ...found, summary: currentFaqAnswer(found.summary), description: currentFaqAnswer(found.description) };
   const category = SERVICE_CATEGORIES.find((item) => item.id === service.category);
   const related = byOrder(db.services).filter((item) => item.visible && item.slug !== service.slug && (service.related.includes(item.slug) || item.category === service.category)).slice(0, 3);
   const results = byOrder(db.results).filter((item) => item.serviceSlug === service.slug);
   const reviews = db.reviews.filter((review) => review.status === "approved" && review.service.toLowerCase() === service.title.toLowerCase()).slice(0, 2);
   const s = db.settings;
   const seo = SERVICE_SEO[service.slug];
-  const allFaqs = [...service.faqs, ...(seo?.faqs ?? []).filter((faq) => !service.faqs.some((own) => own.question === faq.question))];
+  const ownFaqs = service.faqs.map((faq) => ({ question: faq.question, answer: currentFaqAnswer(faq.answer) }));
+  const allFaqs = [...ownFaqs, ...(seo?.faqs ?? []).filter((faq) => !ownFaqs.some((own) => own.question === faq.question || own.answer === faq.answer))];
   const url = `${siteUrl()}/services/${service.slug}`;
   const jsonLd = [
     {

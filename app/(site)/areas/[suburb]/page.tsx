@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: { params: Promise<{ suburb: s
   const suburb = findArea(db.settings.serviceAreas, slug);
   if (!suburb) return { title: "Service area" };
   return {
-    title: `Cleaners in ${suburb} NT – Bond, Carpet, Rug & House Cleaning`,
-    description: `Local cleaning contractor in ${suburb}, NT: bond and end of lease cleaning, carpet steam cleaning, rug, couch, house and office cleaning. Fixed price before we start. Call ${db.settings.phoneDisplay} for a free quote.`,
+    title: `Cleaners in ${suburb} NT – Carpet, Rug, Bond & Office Cleaning`,
+    description: `Local cleaning contractor in ${suburb}, NT: bond and end of lease cleaning, carpet steam cleaning, rug, couch and office cleaning. Fixed price before we start. Call ${db.settings.phoneDisplay} for a free quote.`,
     alternates: { canonical: `/areas/${slug}` },
   };
 }
@@ -46,7 +46,7 @@ export default async function AreaPage({ params }: { params: Promise<{ suburb: s
         image={region === "rural" ? STOCK.living : region === "palmerston" ? STOCK.bond : STOCK.carpet}
         eyebrow={REGION_LABEL[region]}
         title={`Cleaning services in ${suburb}`}
-        lede={`Bond cleaning, carpet steam cleaning, rug, couch, mattress, house and office cleaning across ${suburb}. Locally owned, fixed price before we start.`}
+        lede={`Bond cleaning, carpet steam cleaning, rug, couch, mattress, and office cleaning across ${suburb}. Locally owned, fixed price before we start.`}
         crumbs={[{ href: "/areas", label: "Areas" }, { href: `/areas/${slug}`, label: suburb }]}
       >
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">

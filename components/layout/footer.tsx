@@ -40,7 +40,7 @@ export function Footer({ settings, services }: { settings: Settings; services: S
             <ul className="mt-4 space-y-3 text-sm">
               <li><a className="flex items-center gap-3 hover:text-sky" href={`tel:${settings.phoneTel}`}><Phone className="h-4 w-4 text-leaf" aria-hidden />{settings.phoneDisplay}</a></li>
               <li><a className="flex items-center gap-3 break-all hover:text-sky" href={`mailto:${settings.email}`}><Mail className="h-4 w-4 shrink-0 text-leaf" aria-hidden />{settings.email}</a></li>
-              <li className="flex items-center gap-3 text-white/80"><MapPin className="h-4 w-4 text-leaf" aria-hidden />{filled(settings.address) ? settings.address : "Darwin & surrounds, NT"}</li>
+              <li className="flex items-center gap-3 text-white/80"><MapPin className="h-4 w-4 text-leaf" aria-hidden />{filled(settings.address) ? settings.address : "Darwin NT · all suburbs"}</li>
             </ul>
             <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[15px] text-white/75">
               {[

@@ -42,7 +42,7 @@ export default async function ContactPage() {
               </div>
               <div className="card p-6">
                 <h2 className="flex items-center gap-2 font-display text-xl font-bold text-navy"><MapPin className="h-5 w-5 text-brand" aria-hidden /> Where we work</h2>
-                <p className="mt-2 text-slate">{filled(s.address) ? s.address : "Darwin, Palmerston, Howard Springs, Humpty Doo and surrounding suburbs."}</p>
+                <p className="mt-2 text-slate">{filled(s.address) ? s.address : "Darwin NT, servicing every Darwin suburb."}</p>
                 <h2 className="mt-6 font-display text-xl font-bold text-navy">Follow us</h2>
                 <SocialIcons settings={s} tone="color" className="mt-3" />
               </div>

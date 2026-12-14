@@ -8,7 +8,7 @@ import { STOCK } from "@/lib/stock";
 export const metadata: Metadata = {
   alternates: { canonical: "/reviews" },
   title: "Customer reviews",
-  description: "Read reviews from Territory Spotless customers in Darwin and Palmerston, or leave your own.",
+  description: "Read reviews from Territory Spotless customers across Darwin, or leave your own.",
 };
 
 export default async function ReviewsPage() {

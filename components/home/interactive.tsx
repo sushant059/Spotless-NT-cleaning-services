@@ -29,7 +29,7 @@ export function SuburbChecker({ areas }: { areas: string[] }) {
           <div className="flex flex-wrap items-center gap-2 text-sm"><span className="text-slate">Did you mean</span>{result.suggestions.map((item) => <button key={item} type="button" className="chip bg-brand-light text-brand" onClick={() => setValue(item)}>{item}</button>)}</div>
         )}
         {value.trim() && !result.match && result.suggestions.length === 0 && <p className="rounded-2xl bg-sun-soft p-3 text-sm text-[#7A4E00]">Not on our list yet, but ask anyway. Send a quote and we’ll tell you straight away if we can reach you.</p>}
-        {!value.trim() && <p className="flex items-center gap-2 text-sm text-slate"><MapPin className="h-4 w-4 text-leaf-dark" aria-hidden /> {areas.length}+ suburbs across Darwin, Palmerston and the rural area.</p>}
+        {!value.trim() && <p className="flex items-center gap-2 text-sm text-slate"><MapPin className="h-4 w-4 text-leaf-dark" aria-hidden /> {areas.length}+ suburbs, all across Darwin.</p>}
       </div>
     </form>
   );
