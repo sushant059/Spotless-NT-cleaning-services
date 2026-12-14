@@ -120,11 +120,11 @@ export function TrustMarquee() {
 
 export function ServiceCard({ service, className }: { service: Service; className?: string }) {
   return (
-    <Link href={`/services/${service.slug}`} className={cn("group card flex h-full flex-col overflow-hidden transition duration-300 ease-out hover:-translate-y-1.5 hover:shadow-lift", className)}>
+    <Link href={`/services/${service.slug}`} data-spotlight className={cn("group card flex h-full flex-col overflow-hidden transition duration-300 ease-out hover:-translate-y-1.5 hover:border-sky/50 hover:shadow-lift", className)}>
       <div className="relative aspect-[4/3] overflow-hidden bg-mist">
         <Photo src={service.image} stock={serviceStock(service.slug)} alt={service.title} fill sizes="(max-width: 640px) 85vw, (max-width: 1024px) 45vw, 30vw" className="transition duration-700 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/50 via-transparent to-transparent" aria-hidden />
-        <span className="absolute left-4 top-4 grid h-11 w-11 place-items-center rounded-2xl bg-white/95 text-brand shadow-card"><ServiceIcon name={service.icon} className="h-5 w-5" /></span>
+        <span className="absolute left-4 top-4 grid h-11 w-11 place-items-center rounded-2xl bg-white/95 text-brand shadow-card transition duration-300 group-hover:-rotate-6 group-hover:scale-110"><ServiceIcon name={service.icon} className="h-5 w-5" /></span>
       </div>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-display text-xl font-bold text-navy">{service.title}</h3>
@@ -287,7 +287,7 @@ export function CtaBand({ settings }: { settings: Settings }) {
               <p className="mt-4 max-w-xl text-lg text-white/80">Tell us what needs cleaning and get a fixed price, usually the same day. No call-out fee for a quote.</p>
             </div>
             <div className="flex flex-col gap-3">
-              <Link href="/free-quote" className="inline-flex min-h-14 items-center justify-center rounded-full bg-leaf-dark px-6 text-lg font-bold text-white hover:bg-leaf">Get my free quote</Link>
+              <Link href="/free-quote" className="btn-shine inline-flex min-h-14 items-center justify-center rounded-full bg-leaf-dark px-6 text-lg font-bold text-white transition hover:-translate-y-0.5 hover:bg-leaf">Get my free quote</Link>
               <button type="button" data-open-chat className="inline-flex min-h-14 items-center justify-center rounded-full bg-white px-6 text-lg font-bold text-navy hover:bg-brand-light">Chat with us now</button>
               <a href={`tel:${settings.phoneTel}`} className="text-center font-semibold text-white/85 hover:text-white">or call {settings.phoneDisplay}</a>
             </div>

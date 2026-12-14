@@ -42,6 +42,7 @@ const config: Config = {
         reveal: { "0%": { clipPath: "inset(0 100% 0 0)" }, "50%": { clipPath: "inset(0 15% 0 0)" }, "100%": { clipPath: "inset(0 100% 0 0)" } },
         marquee: { "0%": { transform: "translateX(0)" }, "100%": { transform: "translateX(-50%)" } },
         rise: { "0%": { opacity: "0", transform: "translateY(18px)" }, "100%": { opacity: "1", transform: "translateY(0)" } },
+        "word-in": { "0%": { opacity: "0", transform: "translateY(70%)", filter: "blur(4px)" }, "100%": { opacity: "1", transform: "none", filter: "none" } },
         kenburns: { "0%": { transform: "scale(1.04) translate(0, 0)" }, "100%": { transform: "scale(1.14) translate(-2%, -2%)" } },
       },
       animation: {
@@ -52,6 +53,7 @@ const config: Config = {
         reveal: "reveal 7s ease-in-out infinite",
         marquee: "marquee 40s linear infinite",
         rise: "rise .6s ease-out both",
+        "word-in": "word-in .55s cubic-bezier(.22,1,.36,1) both",
         kenburns: "kenburns 18s ease-in-out infinite alternate",
       },
     },

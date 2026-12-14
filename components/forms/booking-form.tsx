@@ -1,5 +1,6 @@
 "use client";
 
+import { currentFaqAnswer } from "@/lib/seo";
 import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -157,7 +158,7 @@ export function BookingForm({ services, areas, blocked, settings, initialService
         <div className="grid gap-3 sm:grid-cols-2">
           {visible.map((service) => {
             const selected = values.services.includes(service.slug);
-            return <button type="button" key={service.id} aria-pressed={selected} onClick={() => toggleService(service.slug)} className={cn("rounded-card border p-4 text-left", selected ? "border-brand bg-brand-light" : "border-line")}><span className="font-bold">{service.title}</span><span className="mt-1 block text-sm text-slate">{service.summary}</span></button>;
+            return <button type="button" key={service.id} aria-pressed={selected} onClick={() => toggleService(service.slug)} className={cn("rounded-card border p-4 text-left", selected ? "border-brand bg-brand-light" : "border-line")}><span className="font-bold">{service.title}</span><span className="mt-1 block text-sm text-slate">{currentFaqAnswer(service.summary)}</span></button>;
           })}
         </div>
       )}

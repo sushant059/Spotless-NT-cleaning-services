@@ -3,6 +3,7 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { OfferBanner } from "@/components/layout/offer-banner";
 import { ScrollProgress } from "@/components/clean/scroll-progress";
+import { SpotlightTracker } from "@/components/clean/effects";
 import { SiteWidgets } from "@/components/layout/site-widgets";
 import { getDb } from "@/lib/store";
 import { SITE_KEYWORDS, siteDescription } from "@/lib/seo";
@@ -68,6 +69,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Footer settings={db.settings} services={db.services} />
       <SiteWidgets settings={db.settings} services={services} />
       <RevealObserver />
+      <SpotlightTracker />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </>
   );

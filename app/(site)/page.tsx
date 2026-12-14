@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarCheck, CheckCircle2, MapPin, MessageSquareText, PenLine, Phone, ShieldCheck, Star, ThumbsUp } from "lucide-react";
 import { CtaBand, FaqList, GoogleReviewButton, SectionHeading, ServiceCard, Steps, TeamVisual } from "@/components/content";
 import { FadeIn } from "@/components/fade-in";
+import { Bubbles, RotatingWord } from "@/components/clean/effects";
 import { SuburbChecker } from "@/components/home/interactive";
 import { BackgroundVideo, Photo } from "@/components/photo";
 import { OfferCard } from "@/components/offers";
@@ -12,7 +13,7 @@ import { whatsappHref } from "@/components/social";
 import { serviceStock, STOCK, STOCK_CLIPS } from "@/lib/stock";
 import { getDb } from "@/lib/store";
 import { areaSlug, mainAreas } from "@/lib/areas";
-import { HOME_SEARCH_LINKS } from "@/lib/seo";
+import { HOME_SEARCH_LINKS, currentFaqAnswer } from "@/lib/seo";
 import { byOrder, filled } from "@/lib/utils";
 import { isOfferLive } from "@/lib/validators";
 
@@ -42,13 +43,15 @@ export default async function HomePage() {
           <BackgroundVideo clip={STOCK_CLIPS[1]} src={s.heroImage} className="-z-20" />
         )}
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy-deep/95 via-navy-deep/75 to-navy-deep/30" aria-hidden />
-        <div className="container-x grid items-center gap-10 py-12 sm:py-16 lg:min-h-[620px] lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:py-16">
+        <Bubbles />
+        <div className="container-x grid items-center gap-10 pb-20 pt-12 sm:pb-24 sm:pt-16 lg:min-h-[620px] lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:py-16">
           <div className="min-w-0 animate-rise">
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-medium text-white/90 ring-1 ring-white/15 backdrop-blur">
               <span className="h-2 w-2 rounded-full bg-leaf" /> All Darwin suburbs · locally owned
             </p>
             <h1 className="mt-6 text-[40px] font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-[62px]">{s.heroHeadline}</h1>
-            <p className="mt-5 max-w-xl text-lg text-white/80 md:text-xl">{s.heroSubtext}</p>
+            <p className="mt-4 text-[22px] font-bold leading-snug text-white sm:text-3xl">Darwin’s local team for <RotatingWord words={["carpet cleaning.", "rug cleaning.", "bond cleaning.", "couch cleaning.", "office cleaning.", "mattress cleaning."]} /></p>
+            <p className="mt-4 max-w-xl text-lg text-white/80 md:text-xl">{s.heroSubtext}</p>
             {/* Reviews, right at the top: live quotes gliding past, plus one-tap review buttons */}
             <div className="mt-6 min-w-0 max-w-xl rounded-[24px] bg-white/10 p-3 ring-1 ring-white/15 backdrop-blur">
               <div className="flex flex-wrap items-center justify-between gap-2 px-1.5">
@@ -64,7 +67,7 @@ export default async function HomePage() {
               {reviews.length > 0 && <div className="mt-3"><ReviewTicker reviews={reviews.map(({ id, name, text, rating: stars, suburb }) => ({ id, name, text, rating: stars, suburb }))} /></div>}
             </div>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/free-quote" className="press inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-leaf px-7 text-lg font-bold text-white transition hover:bg-leaf-dark">Get a free quote <ArrowRight className="h-5 w-5" aria-hidden /></Link>
+              <Link href="/free-quote" className="press btn-shine inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-leaf px-7 text-lg font-bold text-white shadow-[0_10px_30px_-10px_rgba(47,158,79,.8)] transition hover:-translate-y-0.5 hover:bg-leaf-dark">Get a free quote <ArrowRight className="h-5 w-5" aria-hidden /></Link>
               <button type="button" data-open-chat className="press inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-white px-7 text-lg font-bold text-navy transition hover:bg-brand-light"><MessageSquareText className="h-5 w-5" aria-hidden /> Book in chat</button>
             </div>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-[15px] font-medium text-white/85">
@@ -95,6 +98,7 @@ export default async function HomePage() {
             </div>
           </div>
         </div>
+        <svg viewBox="0 0 1440 60" preserveAspectRatio="none" className="absolute -bottom-px left-0 h-8 w-full md:h-14" aria-hidden><path d="M0 60V30C240 0 480 0 720 22s480 30 720 0v38Z" fill="#fff" /></svg>
       </section>
 
       {/* Services */}
@@ -107,11 +111,11 @@ export default async function HomePage() {
             {services.map((service, index) => (
               <li key={service.id}>
                 <FadeIn from={index % 2 ? "right" : "left"}>
-                  <Link href={`/services/${service.slug}`} className="card press flex items-center gap-3 p-2.5 pr-4">
+                  <Link href={`/services/${service.slug}`} className="card press flex items-center gap-3 p-2.5 pr-4 transition active:shadow-lift">
                     <span className="relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-[14px] bg-mist"><Photo src={service.image} stock={serviceStock(service.slug)} fill sizes="72px" /></span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-[17px] font-bold leading-snug text-navy">{service.title}</span>
-                      <span className="mt-0.5 block line-clamp-2 text-[14px] leading-snug text-slate">{service.summary}</span>
+                      <span className="mt-0.5 block line-clamp-2 text-[14px] leading-snug text-slate">{currentFaqAnswer(service.summary)}</span>
                     </span>
                     <ArrowRight className="h-5 w-5 shrink-0 text-brand" aria-hidden />
                   </Link>
@@ -279,7 +283,7 @@ export default async function HomePage() {
             </ul>
             <p className="mt-6 text-slate">Every job gets a fixed price before we start. Call <a href={`tel:${s.phoneTel}`} className="font-semibold text-brand underline">{s.phoneDisplay}</a> or get a <Link href="/free-quote" className="font-semibold text-brand underline">free quote</Link>.</p>
           </div>
-          <div className="card p-6">
+          <div className="glow-border rounded-card p-6 shadow-card">
             <p className="font-bold text-navy">Popular searches</p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {HOME_SEARCH_LINKS.map((item) => (

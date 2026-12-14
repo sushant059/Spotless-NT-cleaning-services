@@ -1,5 +1,6 @@
 "use client";
 
+import { currentFaqAnswer } from "@/lib/seo";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, MapPin, Search } from "lucide-react";
@@ -63,7 +64,7 @@ export function VideoShowcase({ services }: { services: Service[] }) {
         <div className="flex flex-wrap items-center justify-between gap-3 p-5">
           <div>
             <p className="font-display text-xl font-bold text-white">{current.title}</p>
-            <p className="text-sm text-white/65">{current.summary}</p>
+            <p className="text-sm text-white/65">{currentFaqAnswer(current.summary)}</p>
           </div>
           <Link href={`/services/${current.slug}`} className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-sm font-bold text-white hover:bg-white/20">Details <ArrowRight className="h-4 w-4" aria-hidden /></Link>
         </div>

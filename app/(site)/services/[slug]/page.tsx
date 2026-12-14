@@ -75,7 +75,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <PageHero image={serviceStock(service.slug)} src={service.image} eyebrow={category?.title ?? "Service"} title={service.title} lede={service.summary} crumbs={[{ href: "/services", label: "Services" }, ...(category ? [{ href: `/services#${category.id}`, label: category.title }] : []), { href: `/services/${service.slug}`, label: service.title }]}>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Link href={`/free-quote?service=${service.slug}`} className="inline-flex min-h-14 items-center justify-center rounded-full bg-leaf-dark px-7 font-bold text-white hover:bg-[#1d6a19]">Get a free quote</Link>
+          <Link href={`/free-quote?service=${service.slug}`} className="btn-shine inline-flex min-h-14 items-center justify-center rounded-full bg-leaf-dark px-7 font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#1d6a19]">Get a free quote</Link>
           <Link href={`/booking?service=${service.slug}`} className="inline-flex min-h-14 items-center justify-center rounded-full bg-white px-7 font-bold text-navy hover:bg-brand-light">Book this service</Link>
         </div>
       </PageHero>
