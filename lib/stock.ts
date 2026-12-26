@@ -34,6 +34,12 @@ export const STOCK = {
   bond: [img(7031599, "An empty apartment room ready for inspection"), img(6835103, "An empty living room"), img(5353880, "An empty home interior")],
   office: [img(8606292, "A modern office interior"), img(7534216, "An office with desks and chairs")],
   living: [img(6782353, "A spacious, clean living room"), img(2029683, "A tidy living room")],
+  house: [img(6195198, "A cleaner in gloves wiping down a living room table"), img(6195206, "A cleaner washing up at a bright kitchen sink"), img(6195194, "A cleaner wiping a coffee table")],
+  houseMore: [img(6195209, "A cleaner making a bed with fresh linen"), img(6195196, "Wiping a marble table with gloves"), img(6195125, "A cleaning crew in a living room")],
+  deep: [img(6197108, "A cleaning crew deep cleaning a kitchen and dining area"), img(6197121, "Cleaners scrubbing a kitchen and windows top to bottom"), img(4239112, "Scrubbing a bathroom basin with a sponge")],
+  deepMore: [img(4239036, "Scrubbing a toilet with gloves and a sponge"), img(4239143, "Cleaning a bathroom mirror"), img(6197117, "A crew cleaning a kitchen and dining room")],
+  grout: [img(4239033, "Wiping clean white wall tiles with a gloved hand"), img(4239101, "Spraying cleaner onto shower tiles"), img(4239102, "Scrubbing shower wall tiles")],
+  groutMore: [img(4239042, "Scrubbing tiles with a sponge"), img(4239099, "Scrubbing a tiled shower wall"), img(4239140, "Scrubbing a glass shower screen")],
   cosy: [img(5998040, "A cosy living room with a sofa and table"), img(15580493, "A cosy living room")],
 } satisfies Record<string, StockImage[]>;
 
@@ -49,6 +55,16 @@ const SERVICE_STOCK: Record<string, StockKey> = {
   "emergency-and-urgent-cleaning": "urgent",
   "end-of-lease-and-bond-cleaning": "bond",
   "office-and-commercial-cleaning": "office",
+  "house-cleaning": "house",
+  "deep-cleaning": "deep",
+  "tile-and-grout-cleaning": "grout",
+};
+
+/** Extra photos for a service's gallery, so every shot shows that kind of cleaning. */
+const SERVICE_GALLERY_EXTRA: Record<string, StockKey> = {
+  "house-cleaning": "houseMore",
+  "deep-cleaning": "deepMore",
+  "tile-and-grout-cleaning": "groutMore",
 };
 
 const CATEGORY_STOCK: Record<string, StockKey> = {
@@ -79,6 +95,8 @@ export function categoryStock(id: string): StockImage[] {
 /** Photos for a service's gallery: its own stock plus a couple of related shots. */
 export function serviceGalleryStock(slug: string): StockImage[] {
   const own = serviceStock(slug);
+  const matching = SERVICE_GALLERY_EXTRA[slug];
+  if (matching) return [...own, ...STOCK[matching]].slice(0, 6);
   const extra = slug.includes("bond") || slug.includes("office") ? STOCK.crew : STOCK.living;
   const seen = new Set<number>();
   return [...own, ...extra, ...STOCK.carpetAlt].filter((item) => (seen.has(item.id) ? false : (seen.add(item.id), true))).slice(0, 5);
@@ -99,7 +117,15 @@ export const STOCK_CLIPS: StockClip[] = [
   { id: 7641376, title: "Cleaning around the house", poster: 6195273, sources: clipSources(7641376, ["hd_1920_1080", "uhd_2560_1440", "sd_960_540"]) },
 ];
 
+/** Clips that show the exact service, for pages that have one. */
+const SERVICE_CLIPS: Record<string, StockClip> = {
+  "house-cleaning": { id: 6197066, title: "A cleaner tidying a living room", poster: 6195198, sources: clipSources(6197066, ["hd_1920_1080", "hd_1280_720", "sd_960_540"]) },
+  "deep-cleaning": { id: 6195520, title: "A crew deep cleaning a kitchen", poster: 6197108, sources: clipSources(6195520, ["hd_1920_1080", "hd_1280_720", "sd_960_540"]) },
+  "tile-and-grout-cleaning": { id: 6195523, title: "Wiping down kitchen wall tiles", poster: 4239033, sources: clipSources(6195523, ["hd_1920_1080", "hd_1280_720", "sd_960_540"]) },
+};
+
 export function clipFor(slug: string) {
+  if (SERVICE_CLIPS[slug]) return SERVICE_CLIPS[slug];
   const index = Object.keys(SERVICE_STOCK).indexOf(slug);
   return STOCK_CLIPS[(index < 0 ? 0 : index) % STOCK_CLIPS.length];
 }
