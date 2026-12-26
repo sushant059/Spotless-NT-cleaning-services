@@ -15,6 +15,113 @@ function service(partial: Service): Service {
   return partial;
 }
 
+
+/** Services added after launch. The store adds any of these that a saved database is missing. */
+export const ADDED_SERVICES: Service[] = [
+  service({
+    id: "svc_house",
+    slug: "house-cleaning",
+    title: "House Cleaning",
+    summary: "Regular or one-off house cleaning for Darwin homes: kitchens, bathrooms, floors, dusting and more.",
+    description:
+      "A thorough house clean on your schedule, weekly, fortnightly, monthly or just once. We clean kitchens, bathrooms, toilets, floors, benches, skirting and dusting through every room, and you can add the oven, fridge, windows, carpets or a couch at the same visit.",
+    included: [
+      "Kitchen benches, splashback, sink and appliance fronts",
+      "Bathrooms, showers, toilets and mirrors",
+      "Vacuum and mop all hard floors",
+      "Dusting, skirting boards, light switches and door handles",
+      "A fixed price before we start",
+    ],
+    bestFor: ["Busy families and shift workers", "Regular fortnightly cleans", "Before guests or after a party", "Elderly or less mobile residents"],
+    process: [
+      { title: "Tell us the home", detail: "Bedrooms, bathrooms and how often you want us. We give you a fixed price." },
+      { title: "Clean", detail: "We work room by room, top to bottom, so dust falls before floors are done." },
+      { title: "Check", detail: "We walk through with you, or send photos if you are out." },
+    ],
+    faqs: [
+      { question: "Do you bring your own products and equipment?", answer: "Yes. We bring everything, with products chosen with kids and pets in mind." },
+      { question: "Can I book a regular clean?", answer: "Yes. Weekly, fortnightly or monthly, on the same day each time where we can." },
+    ],
+    icon: "home",
+    category: "bond-and-property",
+    priceFrom: "",
+    duration: "",
+    image: "",
+    videoUrl: "",
+    gallery: [],
+    order: 10,
+    visible: true,
+    related: ["deep-cleaning", "carpet-cleaning", "tile-and-grout-cleaning"],
+  }),
+  service({
+    id: "svc_deep",
+    slug: "deep-cleaning",
+    title: "Deep Cleaning",
+    summary: "A top-to-bottom spring clean for Darwin homes that need more than a regular tidy.",
+    description:
+      "A deep clean reaches what regular cleans skip: inside the oven and rangehood, grease on cupboards, mould and soap scum in bathrooms, window tracks, skirting, fans and light fittings. Ideal before moving in, after renovations, or when a home just needs a reset.",
+    included: [
+      "Oven, stovetop and rangehood degreased",
+      "Bathroom mould and soap scum treatment",
+      "Cupboard fronts, skirting boards and doors wiped",
+      "Window tracks, ceiling fans and light fittings",
+      "Optional carpet steam cleaning and tile and grout cleaning",
+    ],
+    bestFor: ["Moving into a new home", "After renovations or a long wet season", "Homes that have not been cleaned in a while", "Before selling or leasing"],
+    process: [
+      { title: "Walk-through", detail: "We look at the problem areas and agree a fixed price." },
+      { title: "Deep clean", detail: "Kitchen, bathrooms and living areas, detail by detail." },
+      { title: "Final check", detail: "We go over everything with you before we leave." },
+    ],
+    faqs: [
+      { question: "What is the difference between a deep clean and a regular clean?", answer: "A regular clean keeps a home tidy. A deep clean takes longer and covers built-up grease, mould, grout, tracks, fans and fittings." },
+    ],
+    icon: "sparkles",
+    category: "bond-and-property",
+    priceFrom: "",
+    duration: "",
+    image: "",
+    videoUrl: "",
+    gallery: [],
+    order: 11,
+    visible: true,
+    related: ["house-cleaning", "end-of-lease-and-bond-cleaning", "tile-and-grout-cleaning"],
+  }),
+  service({
+    id: "svc_grout",
+    slug: "tile-and-grout-cleaning",
+    title: "Tile and Grout Cleaning",
+    summary: "Tile and grout cleaning for Darwin kitchens, bathrooms, floors and outdoor areas.",
+    description:
+      "Grout soaks up dirt, grease and mould, especially in Top End humidity. We scrub and clean tile and grout lines in kitchens, bathrooms, showers, living areas and patios, so tiles look fresh again. Great on its own or added to a bond or deep clean.",
+    included: [
+      "Pre-treatment of dirty and mouldy grout lines",
+      "Machine or brush scrubbing of tiles and grout",
+      "Rinse and dry",
+      "Honest advice if grout is cracked or needs re-grouting",
+    ],
+    bestFor: ["Showers and bathroom floors", "Kitchen and living area tiles", "Patios and outdoor tiles", "Bond cleans and pre-sale cleans"],
+    process: [
+      { title: "Inspect", detail: "We check the tile type and grout condition and give you a fixed price." },
+      { title: "Clean", detail: "Grout lines are treated, scrubbed and rinsed." },
+      { title: "Show you", detail: "We show you the before and after before we pack up." },
+    ],
+    faqs: [
+      { question: "Can you get mould out of shower grout?", answer: "Most surface mould and staining comes out. If mould is deep in old or cracked grout, we tell you straight that re-grouting may be needed." },
+    ],
+    icon: "grid",
+    category: "specialty-and-urgent",
+    priceFrom: "",
+    duration: "",
+    image: "",
+    videoUrl: "",
+    gallery: [],
+    order: 12,
+    visible: true,
+    related: ["deep-cleaning", "end-of-lease-and-bond-cleaning", "house-cleaning"],
+  }),
+];
+
 export function seedDatabase(): Database {
   const services: Service[] = [
     service({
@@ -276,6 +383,7 @@ export function seedDatabase(): Database {
       visible: true,
       related: ["carpet-cleaning", "upholstery-cleaning"],
     }),
+    ...ADDED_SERVICES.map((added) => ({ ...added })),
   ];
 
   return {

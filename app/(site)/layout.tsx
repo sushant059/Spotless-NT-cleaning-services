@@ -30,7 +30,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     alternateName: db.settings.shortName,
     description: siteDescription(db.settings),
     keywords: SITE_KEYWORDS.join(", "),
-    knowsAbout: ["Bond cleaning", "End of lease cleaning", "Carpet cleaning", "Carpet steam cleaning", "Rug cleaning", "House cleaning", "Office cleaning", "Commercial cleaning", "Couch cleaning", "Mattress cleaning", "Upholstery cleaning"],
+    knowsAbout: ["Cleaning services", "House cleaning", "Deep cleaning", "Tile and grout cleaning", "Bond cleaning", "End of lease cleaning", "Carpet cleaning", "Carpet steam cleaning", "Rug cleaning", "House cleaning", "Office cleaning", "Commercial cleaning", "Couch cleaning", "Mattress cleaning", "Upholstery cleaning"],
     telephone: db.settings.phoneTel,
     email: db.settings.email,
     url: siteUrl(),

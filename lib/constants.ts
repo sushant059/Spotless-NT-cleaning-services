@@ -3,7 +3,7 @@ import type { IconName, ServiceCategory } from "@/lib/types";
 export const SERVICE_CATEGORIES: { id: ServiceCategory; title: string; short: string; blurb: string; icon: IconName }[] = [
   { id: "carpet-and-rugs", title: "Carpet & Rugs", short: "Carpet", blurb: "Hot-water extraction that lifts Top End dust, traffic lanes and everyday spills.", icon: "layers" },
   { id: "upholstery-and-bedding", title: "Upholstery & Bedding", short: "Upholstery", blurb: "Lounges, chairs and mattresses refreshed without soaking the foam.", icon: "sofa" },
-  { id: "bond-and-property", title: "Bond & Property", short: "Bond & office", blurb: "Inspection-ready rentals and tidy workplaces, with paperwork for the agent.", icon: "key" },
+  { id: "bond-and-property", title: "House, Bond & Office", short: "House & bond", blurb: "Regular and deep house cleans, inspection-ready rentals and tidy workplaces.", icon: "key" },
   { id: "specialty-and-urgent", title: "Specialty & Urgent", short: "Specialty", blurb: "Pet accidents, odours, floods and spills that cannot wait until next week.", icon: "siren" },
 ];
 

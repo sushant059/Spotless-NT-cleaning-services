@@ -12,9 +12,9 @@ const OLD_DEFAULT_TITLE = "Territory Spotless Cleaning Services | Darwin carpet,
 const OLD_DEFAULT_DESCRIPTION =
   "Carpet, couch, mattress, rug and end-of-lease cleaning for Darwin and surrounding Northern Territory suburbs. Fixed quotes before we start. Call 0450 260 799.";
 
-export const HOME_TITLE = "Carpet, Rug, Bond, Couch & Office Cleaning Darwin – All Suburbs";
+export const HOME_TITLE = "Cleaning Services Darwin & Palmerston | Territory Spotless Cleaning";
 export const HOME_DESCRIPTION =
-  "Local Darwin cleaning contractor covering every suburb: carpet steam cleaning, rug cleaning, bond and end of lease cleaning, couch cleaning and general office cleaning. Fixed price upfront. Call 0450 260 799.";
+  "Territory Spotless Cleaning Services: Darwin's local cleaners for bond and end of lease cleaning, house and deep cleaning, carpet, rug and couch steam cleaning, tile and grout and office cleaning. Every suburb, fixed price upfront. Call 0450 260 799.";
 
 /** Uses the stronger wording unless the owner has written their own title or description in admin. */
 export function siteTitle(settings: Settings) {
@@ -26,6 +26,16 @@ export function siteDescription(settings: Settings) {
 }
 
 export const SITE_KEYWORDS = [
+  "Territory Spotless Cleaning Services",
+  "best cleaning services Darwin",
+  "cleaning services near me",
+  "house cleaning Darwin",
+  "house cleaners Darwin",
+  "home cleaning Darwin",
+  "deep cleaning Darwin",
+  "tile and grout cleaning Darwin",
+  "grout cleaning Darwin",
+  "house cleaning Palmerston",
   "bond cleaning Darwin",
   "end of lease cleaning Darwin",
   "vacate cleaning Darwin",
@@ -62,6 +72,50 @@ export type ServiceSeo = {
 };
 
 export const SERVICE_SEO: Record<string, ServiceSeo> = {
+  "house-cleaning": {
+    title: "House Cleaning Darwin – Regular & One-off Home Cleaners",
+    description:
+      "House cleaning in every Darwin and Palmerston suburb. Weekly, fortnightly or one-off home cleans: kitchens, bathrooms, floors and dusting. Local cleaners, fixed price upfront. Free quote.",
+    heading: "House cleaning across all of Darwin",
+    paragraphs: [
+      "Looking for reliable house cleaners near you in Darwin? We clean homes in every suburb, from the CBD and northern suburbs to Palmerston and the rural area. Book a regular weekly or fortnightly clean, or a one-off before guests arrive.",
+      "We do kitchens, bathrooms, toilets, floors, dusting and the little things like skirting and light switches. Add an oven clean, windows, carpet steam cleaning or tile and grout cleaning at the same visit, all on one fixed price.",
+      "We are a local Darwin team, so we understand Top End dust, humidity and mould, and we bring products chosen with kids and pets in mind.",
+    ],
+    alsoKnownAs: ["House cleaning", "Home cleaning", "House cleaners", "Domestic cleaning", "Regular cleaning", "Cleaners near me"],
+    faqs: [
+      { question: "How much does house cleaning cost in Darwin?", answer: "It depends on the size of the home and how often we clean. Tell us your bedrooms and bathrooms and we give you a fixed price before we start." },
+      { question: "Do you clean homes in Palmerston and the rural area?", answer: "Yes. We clean in every Darwin suburb, Palmerston, and the rural area out to Howard Springs, Humpty Doo and Berry Springs." },
+    ],
+  },
+  "deep-cleaning": {
+    title: "Deep Cleaning Darwin – Spring Cleans & Move-in Cleans",
+    description:
+      "Deep cleaning and spring cleaning in every Darwin suburb. Ovens, rangehoods, bathroom mould, grout, window tracks and fans. Move-in and after-renovation cleans. Fixed price, free quote.",
+    heading: "Deep cleaning across all of Darwin",
+    paragraphs: [
+      "A deep clean is for when a home needs more than a quick tidy. We degrease ovens and rangehoods, treat bathroom mould and soap scum, clean window tracks, fans, skirting and cupboard fronts, and can add carpet steam cleaning and tile and grout cleaning.",
+      "It is perfect before moving in, after renovations, after a long wet season, or before selling or leasing. We cover every Darwin suburb, Palmerston and the rural area.",
+    ],
+    alsoKnownAs: ["Deep cleaning", "Spring cleaning", "Move-in cleaning", "After-renovation cleaning", "Full house clean"],
+    faqs: [
+      { question: "How long does a deep clean take?", answer: "Most homes take a few hours to a full day, depending on size and condition. We tell you when we quote." },
+    ],
+  },
+  "tile-and-grout-cleaning": {
+    title: "Tile & Grout Cleaning Darwin – Shower, Bathroom & Floor Tiles",
+    description:
+      "Tile and grout cleaning in every Darwin suburb. Dirty, mouldy grout in showers, bathrooms, kitchens and patios scrubbed clean. Local cleaners, fixed price, free quote.",
+    heading: "Tile & grout cleaning across all of Darwin",
+    paragraphs: [
+      "Darwin humidity is hard on grout. Dirt, grease and mould settle into the lines and mopping won't shift it. We treat and scrub tile and grout in showers, bathrooms, kitchens, living areas and outdoor patios so they look fresh again.",
+      "Book it on its own, or add it to a bond clean, deep clean or house clean. We cover every Darwin suburb, Palmerston and the rural area.",
+    ],
+    alsoKnownAs: ["Tile and grout cleaning", "Grout cleaning", "Shower grout cleaning", "Tile cleaning", "Bathroom tile cleaning"],
+    faqs: [
+      { question: "Can you clean outdoor tiles and patios?", answer: "Yes. We clean outdoor tiles, and can add pressure washing for patios and paths." },
+    ],
+  },
   "end-of-lease-and-bond-cleaning": {
     title: "Bond Cleaning Darwin – End of Lease Cleaners, All Suburbs",
     description:
@@ -171,6 +225,9 @@ export const SERVICE_SEO: Record<string, ServiceSeo> = {
 
 /** The searches we want the home page to answer, each linking to the page that serves it. */
 export const HOME_SEARCH_LINKS = [
+  { label: "House cleaning Darwin", href: "/services/house-cleaning" },
+  { label: "Deep cleaning Darwin", href: "/services/deep-cleaning" },
+  { label: "Tile & grout cleaning Darwin", href: "/services/tile-and-grout-cleaning" },
   { label: "Bond cleaning Darwin", href: "/services/end-of-lease-and-bond-cleaning" },
   { label: "End of lease cleaning Darwin", href: "/services/end-of-lease-and-bond-cleaning" },
   { label: "Carpet cleaning Darwin", href: "/services/carpet-cleaning" },

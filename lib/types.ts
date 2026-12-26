@@ -1,6 +1,6 @@
 export type LeadStatus = "new" | "contacted" | "quoted" | "booked" | "completed" | "lost";
 export type LeadSource = "quote" | "chat" | "contact";
-export type IconName = "layers" | "sofa" | "bed" | "rug" | "armchair" | "paw" | "siren" | "key" | "building";
+export type IconName = "layers" | "sofa" | "bed" | "rug" | "armchair" | "paw" | "siren" | "key" | "building" | "home" | "sparkles" | "grid";
 export type ServiceCategory = "carpet-and-rugs" | "upholstery-and-bedding" | "bond-and-property" | "specialty-and-urgent";
 export type ReviewStatus = "pending" | "approved" | "rejected";
 

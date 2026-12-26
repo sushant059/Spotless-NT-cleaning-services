@@ -25,12 +25,14 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /** Every main service, shown together in the hero so visitors see them all at a glance. */
 const HERO_SERVICES: { label: string; slug: string; icon: IconName }[] = [
+  { label: "House cleaning", slug: "house-cleaning", icon: "home" },
   { label: "Carpet cleaning", slug: "carpet-cleaning", icon: "layers" },
   { label: "Rug cleaning", slug: "rug-cleaning", icon: "rug" },
   { label: "Bond cleaning", slug: "end-of-lease-and-bond-cleaning", icon: "key" },
   { label: "Couch cleaning", slug: "couch-and-sofa-cleaning", icon: "sofa" },
   { label: "Office cleaning", slug: "office-and-commercial-cleaning", icon: "building" },
-  { label: "Mattress cleaning", slug: "mattress-cleaning", icon: "bed" },
+  { label: "Deep cleaning", slug: "deep-cleaning", icon: "sparkles" },
+  { label: "Tile & grout", slug: "tile-and-grout-cleaning", icon: "grid" },
 ];
 
 export default async function HomePage() {
@@ -61,7 +63,10 @@ export default async function HomePage() {
             <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-medium text-white/90 ring-1 ring-white/15 backdrop-blur">
               <span className="h-2 w-2 rounded-full bg-leaf" /> All Darwin suburbs · locally owned
             </p>
-            <h1 className="mt-6 text-[40px] font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-[62px]">{s.heroHeadline}</h1>
+            <h1 className="mt-6">
+              <span className="block text-base font-bold uppercase tracking-[0.14em] text-leaf sm:text-lg">Cleaning services in Darwin &amp; Palmerston</span>
+              <span className="mt-3 block text-[40px] font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-[62px]">{s.heroHeadline}</span>
+            </h1>
             <p className="mt-5 text-lg font-bold text-white sm:text-xl">Darwin’s local team for:</p>
             <ul className="mt-3 flex max-w-xl flex-wrap gap-2 sm:gap-2.5" aria-label="Our services">
               {HERO_SERVICES.map((item, index) => (

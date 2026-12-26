@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from "fs/promises";
 import path from "path";
 import { cache } from "react";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { seedDatabase } from "@/lib/seed";
+import { ADDED_SERVICES, seedDatabase } from "@/lib/seed";
 import type {
   BlockedDate,
   Booking,
@@ -79,6 +79,9 @@ const ICON_CATEGORY: Record<IconName, ServiceCategory> = {
   armchair: "upholstery-and-bedding",
   key: "bond-and-property",
   building: "bond-and-property",
+  home: "bond-and-property",
+  sparkles: "bond-and-property",
+  grid: "specialty-and-urgent",
   paw: "specialty-and-urgent",
   siren: "specialty-and-urgent",
 };
@@ -104,6 +107,10 @@ export function normalizeDb(db: Database): Database {
     duration: service.duration ?? "",
     gallery: Array.isArray(service.gallery) ? service.gallery : [],
   }));
+  // Services added to the business after launch appear even when the stored list predates them.
+  for (const added of ADDED_SERVICES) {
+    if (!db.services.some((service) => service.slug === added.slug || service.id === added.id)) db.services.push({ ...added });
+  }
   db.customers = Array.isArray(db.customers) ? db.customers : [];
   db.jobs = Array.isArray(db.jobs) ? db.jobs.map((job) => ({ ...job, timeWindow: job.timeWindow ?? "" })) : [];
   db.settings.slotCapacity = Math.max(1, Number(db.settings.slotCapacity) || 1);
