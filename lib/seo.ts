@@ -17,8 +17,11 @@ export const HOME_DESCRIPTION =
   "Territory Spotless Cleaning Services: Darwin's local cleaners for bond and end of lease cleaning, house and deep cleaning, carpet, rug and couch steam cleaning, tile and grout and office cleaning. Every suburb, fixed price upfront. Call 0450 260 799.";
 
 /** Uses the stronger wording unless the owner has written their own title or description in admin. */
+// Earlier titles saved in admin that leave out "cleaning services Darwin"; the stronger title replaces them.
+const OLD_TITLES = new Set([OLD_DEFAULT_TITLE, "Territory Spotless Cleaning Services | Darwin carpet, couch, mattress & bond cleaning"]);
+
 export function siteTitle(settings: Settings) {
-  return !settings.seoTitle || settings.seoTitle === OLD_DEFAULT_TITLE ? HOME_TITLE : settings.seoTitle;
+  return !settings.seoTitle || OLD_TITLES.has(settings.seoTitle.trim()) ? HOME_TITLE : settings.seoTitle;
 }
 
 export function siteDescription(settings: Settings) {
